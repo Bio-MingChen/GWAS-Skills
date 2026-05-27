@@ -1,0 +1,4 @@
+interface:
+  display_name: "GWAS KG Literature"
+  short_description: "Extract and update GWAS literature method knowledge bases."
+  default_prompt: "Use this skill to parse GWAS literature, extract ideas and analysis methods with source evidence, and update a comparison-focused knowledge base."

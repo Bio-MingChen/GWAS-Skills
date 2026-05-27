@@ -1,0 +1,23 @@
+papers:
+- citation_key: biological-insights-schizophrenia-diverse-populations
+  title: "Biological insights into schizophrenia from ancestrally diverse populations"
+  file: "knowledge-base/papers/biological-insights-schizophrenia-diverse-populations.md"
+  source_text: "knowledge-base/sources/biological-insights-schizophrenia-diverse-populations-main.md"
+  supplement_text: "knowledge-base/sources/biological-insights-schizophrenia-diverse-populations-esm1.md"
+  status: "initial extraction from main PDF and ESM1 supplement"
+- citation_key: tambets-2026-metabolic-traits
+  title: "Genetic analysis of circulating metabolic traits in 619,372 individuals"
+  file: "knowledge-base/papers/tambets-2026-metabolic-traits.md"
+  source_text: "knowledge-base/sources/s41586-026-10532-5.md"
+  status: "initial extraction from main PDF"
+- citation_key: zhao-2025-wgs-metabolic-health
+  title: "Population-scale gene-based analysis of whole-genome sequencing provides insights into metabolic health"
+  file: "knowledge-base/papers/zhao-2025-wgs-metabolic-health.md"
+  source_text: "knowledge-base/sources/zhao-2025-wgs-metabolic-health.md"
+  status: "initial extraction from main PDF"
+- citation_key: ukbb-wgs-490640
+  title: "Whole-genome sequencing of 490,640 UK Biobank participants"
+  file: "knowledge-base/papers/ukbb-wgs-490640.md"
+  source_text: "knowledge-base/sources/ukbb-wgs-490640-main.md"
+  supplement_text: "knowledge-base/sources/ukbb-wgs-490640-supplementary-methods.md"
+  status: "initial extraction from main PDF and supplementary Word methods"

@@ -1,0 +1,73 @@
+method_modules:
+- name: gwas-meta-analysis
+  file: "knowledge-base/methods/gwas-meta-analysis.md"
+  aliases: ["GWAS", "meta-analysis", "cross-ancestry meta-analysis"]
+- name: cojo
+  file: "knowledge-base/methods/cojo.md"
+  aliases: ["GCTA COJO", "conditional and joint analysis", "conditional analysis"]
+- name: ld-clumping
+  file: "knowledge-base/methods/ld-clumping.md"
+  aliases: ["LD clumping", "LD-clumped intervals", "clumping", "LD pruning", "LD-pruned variants", "top hit", "sentinel variant", "distance-based locus"]
+- name: susie
+  file: "knowledge-base/methods/susie.md"
+  aliases: ["SuSiE-R", "SuSiEx", "SuSiE-X", "MESuSiE", "credible sets", "fine-mapping"]
+- name: twas
+  file: "knowledge-base/methods/twas.md"
+  aliases: ["S-PrediXcan", "MetaXcan", "transcriptome-wide association study"]
+- name: enhancer-gene-links
+  file: "knowledge-base/methods/enhancer-gene-links.md"
+  aliases: ["ABC-MAX", "ABC-Max", "enhancer-promoter", "E-P links"]
+- name: prs-phewas
+  file: "knowledge-base/methods/prs-phewas.md"
+  aliases: ["PRS", "PheWAS", "LabWAS", "PRS-CSx"]
+- name: colocalization
+  file: "knowledge-base/methods/colocalization.md"
+  aliases: ["gpu-coloc", "coloc", "CLPP", "PP.H4", "co-localization"]
+- name: genetic-correlation
+  file: "knowledge-base/methods/genetic-correlation.md"
+  aliases: ["LDSC", "LD score regression", "rg"]
+- name: mendelian-randomization
+  file: "knowledge-base/methods/mendelian-randomization.md"
+  aliases: ["MR", "IVW-MR", "cis-MR", "MR-Egger", "MRLocus", "MR-link-2", "MR-PCA"]
+- name: lead-variant-locus-definition
+  file: "knowledge-base/methods/lead-variant-locus-definition.md"
+  aliases: ["lead variant", "locus definition", "independent lead variants", "LD clusters"]
+- name: gene-based-burden-test
+  file: "knowledge-base/methods/gene-based-burden-test.md"
+  aliases: ["gene-based burden test", "burden test", "collapsing test", "BOLT-LMM", "gene burden"]
+- name: variant-annotation
+  file: "knowledge-base/methods/variant-annotation.md"
+  aliases: ["variant annotation", "VEP", "LOFTEE", "REVEL", "CADD", "Graphtyper", "Hail"]
+- name: wgs-processing-qc
+  file: "knowledge-base/methods/wgs-processing-qc.md"
+  aliases: ["WGS processing", "sequence processing", "sample QC", "BWA-MEM", "GATK", "BQSR", "VerifyBamID", "read_haps"]
+- name: genotype-concordance-qc
+  file: "knowledge-base/methods/genotype-concordance-qc.md"
+  aliases: ["genotype concordance", "NRD", "non-reference discordance", "sample identity", "CrossMap", "array liftover"]
+- name: sequencing-platform-comparison
+  file: "knowledge-base/methods/sequencing-platform-comparison.md"
+  aliases: ["WGS vs WES", "WGS versus WES", "WGS vs array", "imputed array comparison", "platform comparison", "WGS discovery gain"]
+- name: clinical-variant-carrier-analysis
+  file: "knowledge-base/methods/clinical-variant-carrier-analysis.md"
+  aliases: ["clinical variant carrier", "pLoF carrier", "P/LP carrier", "ACMG genes", "human knockout", "ClinVar carrier"]
+- name: rare-variant-replication
+  file: "knowledge-base/methods/rare-variant-replication.md"
+  aliases: ["rare variant replication", "AoU replication", "STAARpipeline", "STAAR"]
+- name: gene-mask-phewas
+  file: "knowledge-base/methods/gene-mask-phewas.md"
+  aliases: ["gene-mask PheWAS", "carrier PheWAS", "gene carrier PheWAS", "All by All"]
+- name: rare-variant-sensitivity-analysis
+  file: "knowledge-base/methods/rare-variant-sensitivity-analysis.md"
+  aliases: ["rare variant sensitivity", "leave-one-out", "common variant adjustment", "PRS covariate", "regional common variant adjustment"]
+- name: ancestry-assignment
+  file: "knowledge-base/methods/ancestry-assignment.md"
+  aliases: ["ancestry assignment", "ancestry classification", "random forest ancestry", "gnomAD ancestry", "population assignment"]
+- name: single-variant-association
+  file: "knowledge-base/methods/single-variant-association.md"
+  aliases: ["single variant association", "single-variant association", "variant-level association", "REGENIE", "variant-level PheWAS"]
+- name: utr-collapsing-analysis
+  file: "knowledge-base/methods/utr-collapsing-analysis.md"
+  aliases: ["UTR collapsing", "UTR PheWAS", "UTR rare variant", "CDS+UTR", "non-coding collapsing"]
+- name: structural-variant-analysis
+  file: "knowledge-base/methods/structural-variant-analysis.md"
+  aliases: ["SV analysis", "structural variant", "structural variant association", "DRAGEN SV", "svimmer", "GraphTyper SV"]
