@@ -14,6 +14,7 @@
 | Paper | Purpose | Input | Software | Key parameters | Output | Main difference |
 |---|---|---|---|---|---|---|
 | Whole-genome sequencing of 490,640 UK Biobank participants | Estimate discovery gain from WGS over imputed array and WES | WGS GWAS, imputed-array GWAS subset, WGS/WES protein-coding and UTR annotations, matched WES/WGS collapsing results | Upstream REGENIE/collapsing framework; comparison rules not named as software | Imputed array subset INFO >0.3; WGS top-hit novelty by no overlap within at least +/-500 kb; WES/WGS same 460,552 samples for collapsing; coverage >=10X gene informativeness | 3,991 WGS-novel GWAS associations; 2,984 new WGS lead variants; WGS/WES collapsing concordance and WGS/WES-unique genes | First record; method is comparative evaluation rather than a standalone association test |
+| Population-scale gene-based analysis of whole-genome sequencing provides insights into metabolic health | Quantify coding rare-variant carrier and burden-test gain from WGS over WES | UKBB WGS and WES variants for BMI/T2D gene masks; samples with both WGS and WES data | Same BOLT-LMM burden framework; WES annotation pipeline | Similar variant masks; WGS analysis repeated using WES-only identified coding variants; WGS-only additional carriers tested separately; IRS2 WGS identifies 15 more PTVs than WES | WGS improves carrier counts, association strength and discovery power for several gene masks | Focused on rare coding burden-test power rather than broad WGS-vs-array top-hit discovery |
 
 ## Paper Records
 
@@ -52,3 +53,38 @@
 - Reported outputs: 3,991 WGS-novel associations; 2,984 associations with a different more significant WGS lead variant; Table S12 reports total and novel top hits by phenotype group.
 - WES/WGS collapsing comparison: identical 460,552 individuals; WES and WGS DRAGEN datasets; protein-coding regions.
 - Coverage interpretation: gene informativeness based on protein-coding sites with >=10X coverage across 460,552 UKB European participants.
+
+### Population-scale gene-based analysis of whole-genome sequencing provides insights into metabolic health
+
+- Citation key: zhao-2025-wgs-metabolic-health
+- Evidence location: Results, "Increased power using an all-ancestry WGS approach"; Methods, "UKBB WES processing".
+- Analysis purpose: determine whether WGS provides increased coding rare-variant carrier discovery and stronger gene-burden associations compared with WES.
+- Upstream step: UKBB WGS gene-burden discovery and WES variant processing.
+- Input: UKBB participants with WGS and WES data; coding variants and gene masks for BMI/T2D burden tests.
+- Software: same BOLT-LMM burden framework for WGS/WES comparison; WES variants annotated with the same VEP/LOFTEE/CADD/REVEL pipeline.
+- Parameters: compare WGS to 450,000 original quality functional equivalence UKBB WES release; WES variants annotated identically to WGS; WGS-only additional carriers tested separately; gene masks with at least five carriers evaluated for WGS-only/WES-only additional carrier contribution.
+- Output: WGS versus WES carrier differences, association strength comparisons and examples such as IRS2 PTV carrier gain.
+- Downstream use: support the paper's claim that WGS improves rare coding variant discovery and burden-test power.
+- Comparison to existing records: Unlike the UKBB WGS resource paper's broad WGS-vs-array/WES comparison, this comparison is focused on BMI/T2D gene-mask burden tests.
+- Confidence: high.
+
+#### English Evidence
+
+> Using the UKBB sample with both WGS and WES data available, WGS provided on average 13 more carriers per 1,000 individuals across PTV masks and included (median = 11.5, quartile 1 to quartile 3: 4.5-16.5) more variants compared to WES.
+
+> Moreover, sensitivity gene-burden tests considering only those additional carriers identified by WGS (that is, not identified by WES data), 16 of the 23 gene masks with at least five carriers showed a nominally significant association with the target phenotype, suggesting that the additional coding variants identified by WGS are likely to be functionally relevant.
+
+> To quantify the gain from WGS versus WES in UKBB, we compared variant counts between our WGS data with those from the 450,000 original quality functional equivalence release of the UKBB WES data.
+
+> Variants were annotated using the identical VEP pipeline, LOFTEE, CADD and REVEL annotations as described for WGS.
+
+#### Chinese Interpretation
+
+本文的 WGS-vs-WES comparison 是一个独立的辅助分析：作者不是只声称 WGS 更好，而是在具有 WGS 和 WES 的 UKBB 样本中比较 coding variant capture、carrier counts 和 burden-test association strength。关键结论是 WGS 在 PTV masks 中平均每 1,000 人多发现 13 个 carriers，并且 WGS-only additional carriers 在多数有足够 carriers 的 gene masks 中仍显示 nominal association，支持这些额外 WGS coding variants 具有功能相关性。
+
+#### Parameter Notes
+
+- WES comparison dataset: UKBB 450,000 original quality functional equivalence WES release.
+- WES annotation: same VEP, LOFTEE, CADD and REVEL pipeline as WGS.
+- Additional carrier test: WGS-only variants not identified by WES; evaluated in gene masks with at least five carriers.
+- IRS2 example: WGS identifies 15 more IRS2 PTVs than WES, a 79% increase, resulting in almost 50% larger sample size for this mask.

@@ -10,6 +10,7 @@
 - Ancestry/population: UK Biobank WGS discovery across all available ancestries; All of Us WGS replication; ALSPAC IRS2 lookup
 - Sample size: UKBB WGS discovery N = 490,640; BMI analysis N = 481,137; T2D analysis N = 489,941; AoU replication N = 219,015; combined UKBB + AoU WGS N = 708,956
 - Source files:
+  - `C:\Users\86460\Desktop\Population-scale gene-based analysis of whole-genome sequencing provides insights into metabolic health.pdf`
   - `C:\Users\86460\Downloads\Population-scale gene-based analysis of whole-genome sequencing provides insights into metabolic health.pdf`
   - `D:\PhDResearch\LiuLab\Projects\GWAS-KG-skills\knowledge-base\sources\zhao-2025-wgs-metabolic-health.md`
 - Extraction date: 2026-05-26
@@ -48,6 +49,8 @@
 | rare-variant-sensitivity-analysis | yes | Results sensitivity analyses; Methods common-variant independence checks | PRS covariate, regional common variant adjustment, leave-one-out |
 | cojo | auxiliary | Methods sensitivity analysis | GCTA-COJO selected independent GWAS variants for PRS covariate |
 | ld-clumping | auxiliary | Methods sensitivity analysis | Regional common variants clumped at r2 < 0.001 within +/-500 kb |
+| variant-to-gene-mapping | auxiliary | Results: TNK2; Methods: BMI and T2D GWAS lookup | GWAS to Genes pipeline; proximal BMI/T2D GWAS lookup; includes TNK2 eQTL colocalization as supporting evidence |
+| sequencing-platform-comparison | auxiliary | Results: Increased power using an all-ancestry WGS approach; Methods: UKBB WES processing | WGS vs WES coding variant carrier and burden-test power comparison |
 
 ## Paper-Level Workflow
 
@@ -58,8 +61,10 @@
 5. Replicate selected UKBB discoveries in AoU WGS using STAARpipeline.
 6. Run gene-mask PheWAS in UKBB and use AoU All by All lookup to support IRS2 renal/CKD associations.
 7. Compare WGS with WES carrier discovery and association strength to quantify WGS power gain.
+8. Query BMI/T2D common-variant GWAS signals with the GWAS to Genes pipeline to assess whether rare-variant genes have common-variant/functional support, including TNK2 eQTL colocalization evidence.
 
 ## Open Extraction Questions
 
 - Supplementary tables contain the full gene-mask result lists, replication details and phenotype definitions; only main PDF evidence was entered here.
 - Exact BOLT-LMM/STAAR command lines are not reported in extracted text.
+- The paper mentions eQTL colocalization for TNK2, but the extracted text does not report a full eQTL mapping/colocalization workflow or thresholds; this is recorded as supporting evidence inside `variant-to-gene-mapping`, not as a standalone eQTL module.

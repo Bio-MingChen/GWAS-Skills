@@ -50,6 +50,9 @@ method_modules:
 - name: clinical-variant-carrier-analysis
   file: "knowledge-base/methods/clinical-variant-carrier-analysis.md"
   aliases: ["clinical variant carrier", "pLoF carrier", "P/LP carrier", "ACMG genes", "human knockout", "ClinVar carrier"]
+- name: variant-to-gene-mapping
+  file: "knowledge-base/methods/variant-to-gene-mapping.md"
+  aliases: ["variant-to-gene mapping", "variant to gene mapping", "GWAS to Genes", "GWAS2Genes", "GWAS gene prioritization", "eQTL colocalization", "eQTL support"]
 - name: rare-variant-replication
   file: "knowledge-base/methods/rare-variant-replication.md"
   aliases: ["rare variant replication", "AoU replication", "STAARpipeline", "STAAR"]
