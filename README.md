@@ -1,30 +1,32 @@
 # GWAS-KG Skills
 
-GWAS-KG Skills 是一个面向 GWAS / PheWAS / statistical genetics 文献的知识库与 agent skill 项目。它的目标不是简单总结论文，而是把文献中的研究 idea、分析流程、软件、参数、输入输出和英文原文证据结构化保存，方便人工查阅、跨文献比较，也方便 AI agent 在后续项目中按既定意图复用这些分析方法。
+[English](README.md) | [中文](README.zh-CN.md)
 
-## 项目目标
+GWAS-KG Skills is a knowledge-base and agent-skill project for GWAS, PheWAS, and statistical genetics literature. Its purpose is not to produce short paper summaries. Instead, it preserves research ideas, analysis workflows, software, parameters, inputs, outputs, and original English evidence in a structured format so that humans can review papers, compare methods across studies, and let AI agents reuse analysis patterns with a clear intent.
 
-这个项目主要解决三个问题：
+## Project Goals
 
-1. 文献 idea 怎么比较  
-   每篇文献的核心问题、研究动机和主要贡献会记录到 `knowledge-base/ideas.md` 和对应 paper record 中，保留英文 evidence 和中文解析。
+This project is designed to answer three practical questions:
 
-2. 分析方法怎么复用  
-   每一种分析方法单独维护一个 method module，例如 `ld-clumping.md`、`cojo.md`、`gene-based-burden-test.md`、`colocalization.md`、`variant-annotation.md`。模块中记录所有使用过该方法的文献、原文证据、中文解释、参数、软件、上游输入、下游输出和与其他文献的差异。
+1. How should paper ideas be compared?
+   Each paper's core question, motivation, and main contribution are recorded in `knowledge-base/ideas.md` and in the corresponding paper record. Original English evidence and Chinese interpretation are kept together for traceability.
 
-3. 新文献怎么入库  
-   新增文献时，先判断论文实际使用了哪些方法。如果已有模块，就追加并比较差异；如果没有对应模块，就新增 method module。避免把文献没有做的分析硬归类进去。
+2. How should analysis methods be reused?
+   Each analysis method is maintained as a separate method module, such as `ld-clumping.md`, `cojo.md`, `gene-based-burden-test.md`, `colocalization.md`, and `variant-annotation.md`. A module records all papers that used the method, source evidence, interpretation, parameters, software, upstream inputs, downstream outputs, and differences from other papers.
 
-## 当前内容
+3. How should new papers be added?
+   When adding a paper, first identify the methods the paper actually used. If a method module already exists, append the new record and compare differences. If no module exists, create a new method module. The project avoids assigning analyses to a paper when the paper did not report using them.
 
-当前知识库包含 4 篇 paper records：
+## Current Contents
+
+The knowledge base currently includes four paper records:
 
 - `Biological insights into schizophrenia from ancestrally diverse populations`
 - `Genetic analysis of circulating metabolic traits in 619,372 individuals`
 - `Population-scale gene-based analysis of whole-genome sequencing provides insights into metabolic health`
 - `Whole-genome sequencing of 490,640 UK Biobank participants`
 
-当前方法模块覆盖的主题包括：
+Current method modules cover topics including:
 
 - GWAS / meta-analysis / single-variant association
 - LD clumping, LD pruning, lead variant and locus definition
@@ -36,11 +38,12 @@ GWAS-KG Skills 是一个面向 GWAS / PheWAS / statistical genetics 文献的知
 - UTR collapsing, structural variant analysis, clinical variant carrier analysis
 - WGS vs WES / imputed-array sequencing platform comparison
 
-## 目录结构
+## Repository Layout
 
 ```text
 GWAS-KG-skills/
 ├── README.md
+├── README.zh-CN.md
 ├── gwas-kg-literature/
 │   ├── SKILL.md
 │   ├── references/
@@ -60,63 +63,63 @@ GWAS-KG-skills/
     └── sources/
 ```
 
-## 关键文件说明
+## Key Files
 
-- `gwas-kg-literature/SKILL.md`  
-  AI agent 使用本项目时的核心操作说明。它定义了文献解析、证据保留、模块新增和跨文献比较规则。
+- `gwas-kg-literature/SKILL.md`
+  Core operating instructions for AI agents using this project. It defines the rules for paper extraction, evidence preservation, module creation, and cross-paper comparison.
 
-- `knowledge-base/ideas.md`  
-  按文献记录主要 idea、研究动机和贡献，重点保留 introduction 中能说明研究问题的英文原文证据。
+- `knowledge-base/ideas.md`
+  Records the main idea, motivation, and contribution of each paper. It prioritizes original English evidence from paper introductions that explains the research question.
 
-- `knowledge-base/papers/`  
-  每篇文献一个 paper record，记录 metadata、main idea、识别出的 method modules、paper-level workflow 和未解决问题。
+- `knowledge-base/papers/`
+  Contains one paper record per paper, including metadata, main idea, identified method modules, paper-level workflow, and unresolved questions.
 
-- `knowledge-base/methods/`  
-  每个分析主题一个 Markdown 文件。这里是知识图谱的主体，用于比较同一方法在不同论文中的用法。
+- `knowledge-base/methods/`
+  Contains one Markdown file per analysis topic. This is the main body of the knowledge graph and supports comparison of how the same method is used across different papers.
 
-- `knowledge-base/registry/`  
-  轻量索引，包括 paper registry 和 method module registry，方便脚本和 agent 快速定位已有内容。
+- `knowledge-base/registry/`
+  Lightweight indexes for paper records and method modules, allowing scripts and agents to quickly locate existing content.
 
-- `knowledge-base/sources/`  
-  PDF、Word supplement 或其他材料抽取出的原始文本证据。方法模块中的 evidence 应该能追溯到这里或原始文献。
+- `knowledge-base/sources/`
+  Raw text evidence extracted from PDFs, Word supplements, or other source material. Evidence in method modules should be traceable to these files or the original papers.
 
-## 方法模块写法
+## Method Module Format
 
-每个 method module 通常包含：
+Each method module usually contains:
 
-- `Module Summary`：该方法的目的、典型上游、输入、软件、输出和下游用途。
-- `Cross-Paper Comparison`：不同文献中同一方法的核心差异。
-- `Paper Records`：逐篇文献记录 evidence、中文解析、参数、软件、输入输出和 confidence。
-- `Parameter Notes`：明确哪些参数已报告，哪些在抽取文本中没有报告。
+- `Module Summary`: the method's purpose, typical upstream context, inputs, software, outputs, and downstream usage.
+- `Cross-Paper Comparison`: the core differences in how the same method is used across papers.
+- `Paper Records`: per-paper evidence, interpretation, parameters, software, inputs, outputs, and confidence.
+- `Parameter Notes`: which parameters were reported and which were not found in the extracted text.
 
-写作原则：
+Writing principles:
 
-- 忠实反映文献，不补论文没有写的内容。
-- 英文 evidence 要足够完整，方便人工核对。
-- 中文解析负责解释“作者做了什么”，不做过度推断。
-- 如果一个方法只是辅助步骤，要明确标注。例如 COJO 或 LD clumping 可能只是 sensitivity analysis，不一定是主发现流程。
-- 如果方法名相近但目的不同，要拆开。例如 PRS-PheWAS 和 gene-mask carrier PheWAS 不应混在一起。
+- Faithfully reflect the paper. Do not add claims that the paper did not make.
+- Preserve enough English evidence for manual verification.
+- Use Chinese interpretation to explain what the authors did, without over-inference.
+- If a method is only an auxiliary step, label that explicitly. For example, COJO or LD clumping may be used only as a sensitivity analysis rather than as the main discovery workflow.
+- Separate methods with similar names but different purposes. For example, PRS-PheWAS and gene-mask carrier PheWAS should not be merged into one module.
 
-## 新增文献流程
+## Adding a New Paper
 
-1. 抽取 PDF 或 supplement 文本到 `knowledge-base/sources/`。
-2. 在 `knowledge-base/papers/` 新增 paper record。
-3. 更新 `knowledge-base/ideas.md`，记录该文核心 idea 和贡献。
-4. 根据文献实际方法检查已有 method modules。
-5. 对已有模块追加该文记录，并比较与旧文献的参数和流程差异。
-6. 对没有覆盖的新方法新增 method module。
-7. 更新 `knowledge-base/registry/papers.yaml` 和 `knowledge-base/registry/method-modules.yaml`。
-8. 运行校验和 overlap 检查。
+1. Extract PDF or supplement text into `knowledge-base/sources/`.
+2. Add a paper record under `knowledge-base/papers/`.
+3. Update `knowledge-base/ideas.md` with the paper's core idea and contribution.
+4. Check existing method modules against the paper's actual methods.
+5. Append the paper to existing modules and compare parameter or workflow differences.
+6. Create new method modules for methods not yet covered.
+7. Update `knowledge-base/registry/papers.yaml` and `knowledge-base/registry/method-modules.yaml`.
+8. Run validation and overlap checks.
 
-## 常用命令
+## Common Commands
 
-抽取 PDF 文本：
+Extract PDF text:
 
 ```powershell
 python gwas-kg-literature\scripts\extract_pdf_text.py <paper.pdf> knowledge-base\sources\<citation-key>.md
 ```
 
-检查候选方法是否已有模块：
+Check whether a candidate method already has a module:
 
 ```powershell
 python gwas-kg-literature\scripts\check_module_overlap.py knowledge-base\methods "burden test"
@@ -124,23 +127,23 @@ python gwas-kg-literature\scripts\check_module_overlap.py knowledge-base\methods
 python gwas-kg-literature\scripts\check_module_overlap.py knowledge-base\methods "WGS vs WES"
 ```
 
-校验 skill 结构：
+Validate the skill structure:
 
 ```powershell
 python C:\Users\86460\.codex\skills\.system\skill-creator\scripts\quick_validate.py gwas-kg-literature
 ```
 
-## 给 AI Agent 的使用提示
+## Guidance for AI Agents
 
-如果把本项目交给 AI agent 使用，应要求 agent：
+When handing this project to an AI agent, ask the agent to:
 
-1. 先阅读 `gwas-kg-literature/SKILL.md`。
-2. 解析新文献前先查 `knowledge-base/registry/method-modules.yaml` 和 `knowledge-base/methods/`。
-3. 不要把所有遗传分析都归入 GWAS/meta-analysis；要按文献真实流程拆分。
-4. 对每个方法记录 input、software、parameters、output、upstream 和 downstream。
-5. 对已有方法重点记录“不同点”，相同点简要说明。
-6. 保留足够英文 evidence，并写出忠实的中文解析。
+1. Read `gwas-kg-literature/SKILL.md` first.
+2. Check `knowledge-base/registry/method-modules.yaml` and `knowledge-base/methods/` before extracting a new paper.
+3. Avoid putting all genetic analyses under GWAS/meta-analysis. Split methods according to the paper's actual workflow.
+4. Record input, software, parameters, output, upstream context, and downstream usage for every method.
+5. Focus on differences when updating existing methods, while summarizing shared points briefly.
+6. Preserve enough English evidence and write faithful Chinese interpretations.
 
-## 当前定位
+## Current Status
 
-这个项目目前仍处于本地知识库开发阶段，尚未正式安装为 Codex skill。当前重点是把文献解析规则、知识库结构和方法模块稳定下来；验证成熟后，可以再考虑把 `gwas-kg-literature/` 加入 Codex skills 中复用。
+This project is currently a local knowledge-base development project and has not yet been formally installed as a Codex skill. The current focus is to stabilize the literature extraction rules, knowledge-base structure, and method module format. After validation, `gwas-kg-literature/` can be added to Codex skills for reuse.
